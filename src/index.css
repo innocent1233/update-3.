@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap');
+
+@layer base {
+  :root {
+    /* Cyberpunk is always dark — light mode is a slightly softer variant */
+    --background: 230 60% 8%;
+    --foreground: 228 50% 92%;
+
+    --card: 230 40% 13%;
+    --card-foreground: 228 50% 92%;
+
+    --popover: 230 50% 10%;
+    --popover-foreground: 228 50% 92%;
+
+    --primary: 155 100% 50%;
+    --primary-foreground: 230 60% 8%;
+
+    --secondary: 230 30% 18%;
+    --secondary-foreground: 228 30% 75%;
+
+    --muted: 230 25% 16%;
+    --muted-foreground: 220 20% 55%;
+
+    --accent: 190 100% 50%;
+    --accent-foreground: 230 60% 8%;
+
+    --destructive: 338 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 155 100% 50%;
+    --success-foreground: 230 60% 8%;
+
+    --warning: 30 100% 50%;
+    --warning-foreground: 230 60% 8%;
+
+    --overdue: 338 100% 50%;
+    --overdue-foreground: 0 0% 100%;
+
+    --border: 230 30% 20%;
+    --input: 230 30% 18%;
+    --ring: 155 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 230 50% 10%;
+    --sidebar-foreground: 220 20% 75%;
+    --sidebar-primary: 155 100% 50%;
+    --sidebar-primary-foreground: 230 60% 8%;
+    --sidebar-accent: 230 35% 16%;
+    --sidebar-accent-foreground: 155 100% 50%;
+    --sidebar-border: 230 30% 18%;
+    --sidebar-ring: 155 100% 50%;
+
+    --neon-green: 155 100% 50%;
+    --neon-pink: 338 100% 50%;
+    --neon-cyan: 190 100% 50%;
+    --neon-orange: 30 100% 50%;
+
+    --glass-bg: 230 40% 13%;
+    --glass-border: 155 100% 50%;
+  }
+
+  .dark {
+    --background: 230 70% 5%;
+    --card: 230 50% 9%;
+    --popover: 230 60% 7%;
+    --secondary: 230 35% 12%;
+    --muted: 230 30% 10%;
+    --input: 230 35% 12%;
+    --border: 230 35% 14%;
+    --sidebar-background: 230 60% 5%;
+    --sidebar-accent: 230 40% 10%;
+    --sidebar-border: 230 35% 12%;
+    --glass-bg: 230 50% 7%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--neon-green) / 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--neon-green) / 0.5);
+  }
+}
+
+@layer components {
+  .cyber-glass {
+    @apply bg-card/60 backdrop-blur-xl border border-border rounded-xl;
+    box-shadow: 0 8px 32px hsl(var(--neon-green) / 0.04), inset 0 1px 0 hsl(var(--neon-green) / 0.06);
+  }
+
+  .cyber-glow-green {
+    box-shadow: 0 0 20px hsl(var(--neon-green) / 0.25), 0 0 60px hsl(var(--neon-green) / 0.08);
+  }
+  .cyber-glow-pink {
+    box-shadow: 0 0 20px hsl(var(--neon-pink) / 0.3), 0 0 60px hsl(var(--neon-pink) / 0.1);
+  }
+  .cyber-glow-cyan {
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.25), 0 0 60px hsl(var(--neon-cyan) / 0.08);
+  }
+  .cyber-glow-orange {
+    box-shadow: 0 0 20px hsl(var(--neon-orange) / 0.25), 0 0 60px hsl(var(--neon-orange) / 0.08);
+  }
+
+  .neon-border-top-green {
+    border-top: 2px solid hsl(var(--neon-green));
+  }
+  .neon-border-top-pink {
+    border-top: 2px solid hsl(var(--neon-pink));
+  }
+  .neon-border-top-cyan {
+    border-top: 2px solid hsl(var(--neon-cyan));
+  }
+  .neon-border-top-orange {
+    border-top: 2px solid hsl(var(--neon-orange));
+  }
+
+  .text-neon-green { color: hsl(var(--neon-green)); }
+  .text-neon-pink { color: hsl(var(--neon-pink)); }
+  .text-neon-cyan { color: hsl(var(--neon-cyan)); }
+  .text-neon-orange { color: hsl(var(--neon-orange)); }
+
+  .bg-neon-green { background-color: hsl(var(--neon-green)); }
+  .bg-neon-pink { background-color: hsl(var(--neon-pink)); }
+  .bg-neon-cyan { background-color: hsl(var(--neon-cyan)); }
+
+  .font-cyber {
+    font-family: 'Orbitron', 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .status-paid {
+    @apply border text-neon-green;
+    background: hsl(var(--neon-green) / 0.12);
+    border-color: hsl(var(--neon-green) / 0.5);
+  }
+  .status-unpaid {
+    @apply border text-neon-orange;
+    background: hsl(var(--neon-orange) / 0.12);
+    border-color: hsl(var(--neon-orange) / 0.5);
+  }
+  .status-overdue {
+    @apply border text-neon-pink;
+    background: hsl(var(--neon-pink) / 0.12);
+    border-color: hsl(var(--neon-pink) / 0.5);
+    animation: pulse-pink 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-pink {
+    0%, 100% { box-shadow: 0 0 5px hsl(var(--neon-pink) / 0.3); }
+    50% { box-shadow: 0 0 15px hsl(var(--neon-pink) / 0.5); }
+  }
+
+  @keyframes neon-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.5s ease-out both;
+  }
+
+  .animate-fade-up-1 { animation: fade-up 0.5s ease-out 0.05s both; }
+  .animate-fade-up-2 { animation: fade-up 0.5s ease-out 0.1s both; }
+  .animate-fade-up-3 { animation: fade-up 0.5s ease-out 0.15s both; }
+  .animate-fade-up-4 { animation: fade-up 0.5s ease-out 0.2s both; }
+  .animate-fade-up-5 { animation: fade-up 0.5s ease-out 0.25s both; }
+  .animate-fade-up-6 { animation: fade-up 0.5s ease-out 0.3s both; }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12px !important;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Hide sidebar */
+  [data-sidebar] {
+    display: none !important;
+  }
+
+  /* Full width content */
+  .flex-1 {
+    width: 100% !important;
+  }
+
+  /* Remove backgrounds & shadows */
+  .cyber-glass,
+  .bg-card\/60,
+  [class*="cyber-glow"],
+  [class*="neon-border-top"] {
+    background: white !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #ddd !important;
+    border: 1px solid #ddd !important;
+  }
+
+  /* Text colors for print */
+  .text-neon-green,
+  .text-neon-cyan,
+  .text-neon-orange,
+  .text-neon-pink {
+    color: black !important;
+  }
+
+  .text-muted-foreground {
+    color: #666 !important;
+  }
+
+  .font-cyber {
+    font-family: 'Arial', sans-serif !important;
+  }
+
+  /* Status badges print */
+  .status-paid {
+    background: #e8f5e9 !important;
+    color: #2e7d32 !important;
+    border-color: #2e7d32 !important;
+  }
+
+  .status-unpaid {
+    background: #fff3e0 !important;
+    color: #e65100 !important;
+    border-color: #e65100 !important;
+  }
+
+  .status-overdue {
+    background: #fce4ec !important;
+    color: #c62828 !important;
+    border-color: #c62828 !important;
+    animation: none !important;
+  }
+
+  /* Page breaks */
+  .page-break-before {
+    page-break-before: always;
+  }
+
+  /* Footer */
+  @page {
+    margin: 1.5cm;
+  }
+}
